@@ -1,6 +1,6 @@
 """
 Assignment 1: Machine Learning Classification Systems
-Pentecost University - Faculty of Computing and Information Systems (FOCIS)
+Pentecost University - Faculty of Engineering, Science and Computing (FESAC)
 Supervised by: Mr. Harry Attieku-Boateng
 Student: Emmanuel Asante (PUIT23210016)
 

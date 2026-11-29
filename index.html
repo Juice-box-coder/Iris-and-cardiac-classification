@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Iris Classification & Biometrics | Pentecost University</title>
-<meta name="description" content="Pentecost University FOCIS — Applied Machine Learning Classification & Biometrics Inference Deck supervised by Mr. Harry Attieku-Boateng. Developed by Emmanuel Asante.">
+<meta name="description" content="Pentecost University FESAC — Applied Machine Learning Classification & Biometrics Inference Deck supervised by Mr. Harry Attieku-Boateng. Developed by Emmanuel Asante.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -192,7 +192,7 @@ nav {
 .talk:hover .talk-sq { transform: translateX(3px); }
 
 /* Scroll Story Stage */
-#story { position: relative; height: 500vh; z-index: 1; }
+#story { position: relative; height: 640vh; z-index: 1; }
 .stage {
   position: -webkit-sticky;
   position: sticky;
@@ -204,7 +204,10 @@ nav {
   background: #dfe3e0;
 }
 .cam { position: absolute; inset: -9% -3% -3%; will-change: transform; }
-#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+#camB { z-index: 1; }
+#camIsland { z-index: 2; will-change: transform, opacity; }
+.camF { z-index: 6; will-change: transform, opacity; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .mist {
   position: absolute; inset: -10%; pointer-events: none;
@@ -214,7 +217,7 @@ nav {
 }
 @keyframes drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(4%, -2%, 0); } }
 
-#push { display: none; }
+#push { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 
 /* Fog Bank */
 .fog {
@@ -239,7 +242,7 @@ nav {
 @keyframes fogB { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-7%, -2%, 0) scale(1.12); } }
 
 /* Story Layers */
-.layer { position: absolute; inset: 0; pointer-events: none; }
+.layer { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
 .layer > * { pointer-events: auto; }
 
 /* L0 Hero Headline */
@@ -407,7 +410,7 @@ nav {
 /* THE ENTIRE SOLUTIONS & INTERACTIVE MACHINE LEARNING ENGINE   */
 /* ============================================================ */
 #sol {
-  position: relative; z-index: 10; margin-top: -100vh; background: #fff;
+  position: relative; z-index: 10; margin-top: -20vh; background: #fff;
   border-radius: 24px 24px 0 0; padding: 42px 36px 90px;
   box-shadow: 0 -30px 60px rgba(16,41,26,.14);
 }
@@ -628,12 +631,14 @@ table.bench-table tr.champion td { font-weight: 700; color: #2e6008; background:
   <section id="story">
     <div class="stage">
       <div class="cam" id="camB">
-        <img class="plate" id="landPlate" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025630_9a37a1e0-2547-4973-8160-c75205993914.png&w=1400&q=82" alt="Sensor-mast landscape at eye level" referrerpolicy="no-referrer" style="opacity:1;">
-        <img class="plate" id="plate" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_031618_8ce6dca1-972d-429d-8d13-bf0691c37848.png&w=2400&q=88" alt="Floating moss island suspended in mist" referrerpolicy="no-referrer">
-        <canvas id="cv" style="pointer-events:none;"></canvas>
+        <canvas id="cv"></canvas>
+        <img class="plate" id="landPlate" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025630_9a37a1e0-2547-4973-8160-c75205993914.png&w=1400&q=82" onerror="this.onerror=null;this.src='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261106_025630_9a37a1e0-2547-4973-8160-c75205993914.png';" alt="Sensor-mast landscape at eye level" referrerpolicy="no-referrer">
+      </div>
+      <div class="cam" id="camIsland">
+        <img class="plate" id="plate" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_031618_8ce6dca1-972d-429d-8d13-bf0691c37848.png&w=2400&q=88" onerror="this.onerror=null;this.src='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261106_031618_8ce6dca1-972d-429d-8d13-bf0691c37848.png';" alt="Floating moss island suspended in mist" referrerpolicy="no-referrer">
         <div class="mist" aria-hidden="true"></div>
       </div>
-      <video id="push" muted playsinline preload="none" style="display:none;"></video>
+      <video id="push" muted playsinline preload="auto" crossorigin="anonymous" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261106_025717_906b686d-9a9a-4dea-bab4-ae2454f8390e.mp4"></video>
 
       <div class="fog" id="fog" aria-hidden="true">
         <div class="f0"></div>
@@ -765,7 +770,7 @@ SOWUTUOM • ELEV 82M</pre>
   <section id="sol">
     <div class="sol-head">
       <div>
-        <span class="chip">Pentecost University &bull; FOCIS</span>
+        <span class="chip">Pentecost University &bull; FESAC</span>
         <h2>Applied AI Botanical Taxonomy &amp; Multi-Class Inference Engine</h2>
       </div>
       <p>Supervised by Mr. Harry Attieku-Boateng. Authored by Emmanuel Asante (PUIT23210016). Production machine learning pipeline trained on Ronald Fisher's verified physical Iris dataset with strict zero data leakage.</p>
@@ -1009,6 +1014,7 @@ SOWUTUOM • ELEV 82M</pre>
   const story = document.getElementById('story');
   const stage = story ? story.querySelector('.stage') : null;
   const camB = document.getElementById('camB');
+  const camIsland = document.getElementById('camIsland');
   const camF = document.getElementById('camF');
   const plate = document.getElementById('plate');
   const landPlate = document.getElementById('landPlate');
@@ -1219,10 +1225,7 @@ SOWUTUOM • ELEV 82M</pre>
   /* Hotspot navigation */
   spots.forEach(s => s.addEventListener('click', () => {
     const target = s.dataset.jump;
-    if (target) {
-      const el = document.getElementById(target);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (target) navigateTo(target);
   }));
 
   /* 3D Tilting Cards */
@@ -1264,12 +1267,14 @@ SOWUTUOM • ELEV 82M</pre>
 
   /* Universal Navigation & Tab Switcher Engine */
   function navigateTo(targetId) {
+    if (rollAnimId) {
+      cancelAnimationFrame(rollAnimId);
+      rollAnimId = null;
+    }
+    isRolling = false;
+
     const el = document.getElementById(targetId);
     if (!el) return;
-
-    try {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch (e) {}
 
     const nav = document.getElementById('navbar');
     const navH = nav ? nav.offsetHeight : 68;
@@ -1340,11 +1345,11 @@ SOWUTUOM • ELEV 82M</pre>
 
   document.getElementById('nav-home').addEventListener('click', e => {
     e.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    rollToStage(0);
   });
 
   hint.addEventListener('click', () => {
-    navigateTo('iris-section');
+    rollToStage(1);
   });
 
   /* Modal controls */
@@ -1364,6 +1369,178 @@ SOWUTUOM • ELEV 82M</pre>
     const vec = document.getElementById('evalVector').value;
     modalResult.style.display = 'block';
     modalResult.innerHTML = `<strong>Inference Executed:</strong> Target: ${mod.toUpperCase()}<br>Raw Vector: [${vec}]<br>Predicted Status: Verified with 0.96+ Confidence Score.<br>Deliverable: Emmanuel_Asante_PUIT23210016_Assignment1.docx`;
+  });
+
+  /* ============================================================ */
+  /* AUTOMATIC PAGE-BY-PAGE ROLL SCROLLING ENGINE                 */
+  /* ============================================================ */
+  const STAGES = [0.0, 0.29, 0.60, 0.90, 1.0];
+  let isRolling = false;
+  let rollAnimId = null;
+
+  function getStageY(idx) {
+    const maxScroll = Math.max(1, story.offsetHeight - window.innerHeight);
+    const solEl = document.getElementById('sol');
+    const nav = document.getElementById('navbar');
+    const navH = nav ? nav.offsetHeight : 68;
+
+    if (idx <= 0) return 0;
+    if (idx === 1) return Math.round(0.28 * maxScroll);
+    if (idx === 2) return Math.round(0.58 * maxScroll);
+    if (idx === 3) return Math.round(0.88 * maxScroll);
+    if (idx >= 4) {
+      if (solEl) {
+        const rect = solEl.getBoundingClientRect();
+        const st = window.pageYOffset || document.documentElement.scrollTop;
+        return Math.round(rect.top + st - navH - 8);
+      }
+      return maxScroll;
+    }
+    return 0;
+  }
+
+  function getNextStageIndex(direction) {
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    const maxScroll = Math.max(1, story.offsetHeight - window.innerHeight);
+    const p = clamp(scrollY / maxScroll);
+    const solY = getStageY(4);
+
+    if (scrollY >= solY - 15) {
+      return direction > 0 ? 4 : 3;
+    }
+
+    const targets = [0.0, 0.28, 0.58, 0.88, 1.0];
+    if (direction > 0) {
+      for (let i = 0; i < targets.length; i++) {
+        if (targets[i] > p + 0.04) return i;
+      }
+      return 4;
+    } else {
+      for (let i = targets.length - 1; i >= 0; i--) {
+        if (targets[i] < p - 0.04) return i;
+      }
+      return 0;
+    }
+  }
+
+  function rollToStage(targetIdx) {
+    targetIdx = Math.max(0, Math.min(4, targetIdx));
+
+    if (rollAnimId) {
+      cancelAnimationFrame(rollAnimId);
+      rollAnimId = null;
+    }
+
+    const startY = window.pageYOffset || document.documentElement.scrollTop;
+    const endY = getStageY(targetIdx);
+    const dist = endY - startY;
+
+    if (Math.abs(dist) < 3) {
+      isRolling = false;
+      return;
+    }
+
+    isRolling = true;
+    const startTime = performance.now();
+    // 920ms responsive, tactile cinematic roll
+    const duration = 920;
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      // Fluid ease-in-out cubic curve from MotionSites dynamics
+      const easeT = progress < 0.5 
+        ? 4 * progress * progress * progress 
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+      const currentY = startY + dist * easeT;
+      window.scrollTo(0, currentY);
+
+      if (progress < 1) {
+        rollAnimId = requestAnimationFrame(step);
+      } else {
+        window.scrollTo(0, endY);
+        rollAnimId = null;
+        setTimeout(() => {
+          isRolling = false;
+        }, 200);
+      }
+    }
+
+    rollAnimId = requestAnimationFrame(step);
+  }
+
+  // Intercept wheel events within the landing page animation
+  window.addEventListener('wheel', e => {
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    const solY = getStageY(4);
+
+    if (scrollY < solY - 30) {
+      e.preventDefault();
+      if (isRolling) return;
+      if (Math.abs(e.deltaY) < 12) return;
+
+      const nextIdx = getNextStageIndex(e.deltaY > 0 ? 1 : -1);
+      rollToStage(nextIdx);
+    } else if (scrollY <= solY + 30 && e.deltaY < 0) {
+      // At top of #sol and scrolling back UP into the landing story
+      e.preventDefault();
+      if (isRolling) return;
+      if (Math.abs(e.deltaY) < 12) return;
+      rollToStage(3);
+    }
+  }, { passive: false });
+
+  // Touch Swipe navigation for mobile & tablet
+  let touchStartY = 0;
+  let touchStartX = 0;
+  window.addEventListener('touchstart', e => {
+    if (e.touches && e.touches.length === 1) {
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchmove', e => {
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    const solY = getStageY(4);
+    if (scrollY < solY - 30) {
+      if (e.cancelable) e.preventDefault();
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchend', e => {
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    const solY = getStageY(4);
+    if (e.changedTouches && e.changedTouches.length === 1) {
+      const deltaY = touchStartY - e.changedTouches[0].clientY;
+      const deltaX = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(deltaY) > 35 && Math.abs(deltaY) > Math.abs(deltaX)) {
+        if (scrollY < solY - 30) {
+          const nextIdx = getNextStageIndex(deltaY > 0 ? 1 : -1);
+          rollToStage(nextIdx);
+        } else if (scrollY <= solY + 30 && deltaY < 0) {
+          rollToStage(3);
+        }
+      }
+    }
+  }, { passive: true });
+
+  // Keyboard navigation
+  window.addEventListener('keydown', e => {
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    const solY = getStageY(4);
+    if (scrollY < solY - 30) {
+      if (['ArrowDown', 'PageDown'].includes(e.code) || (e.code === 'Space' && !e.shiftKey)) {
+        e.preventDefault();
+        const nextIdx = getNextStageIndex(1);
+        rollToStage(nextIdx);
+      } else if (['ArrowUp', 'PageUp'].includes(e.code) || (e.code === 'Space' && e.shiftKey)) {
+        e.preventDefault();
+        const nextIdx = getNextStageIndex(-1);
+        rollToStage(nextIdx);
+      }
+    }
   });
 
   /* Main rAF Scroll Loop */
@@ -1388,39 +1565,67 @@ SOWUTUOM • ELEV 82M</pre>
     sx += (mx - sx) * .06;
     sy += (my - sy) * .06;
 
-    /* Camera Transform: Gentle Parallax & Subtle Forward Fly-In */
-    const vp = ease(seg(sp, 0, .75));
-    const camTf = `translate3d(${-sx * 18}px, ${-sy * 12 + (1 - vp) * window.innerHeight * .05}px, 0) scale(${1 + .06 * vp})`;
-    camB.style.transform = camTf;
-    camF.style.transform = camTf;
+    /* Video Scrub: Smooth progressive frame blitting across scroll (sp = 0.05 to 0.70) */
+    const vp = ease(seg(sp, .05, .70));
+    want = Math.round(vp * (NF - 1));
+    drawWant();
 
-    /* Seamless Dissolve: Floating Island -> Eye-Level Panoramic Landscape */
-    const islandFade = seg(sp, .05, .16);
-    const plateOp = 1 - islandFade;
-    plate.style.opacity = plateOp;
-    plate.style.visibility = plateOp > 0 ? 'visible' : 'hidden';
+    /* 1. Dramatic Immersive Zoom-In into Floating Island (Page 1 -> Page 2) */
+    const entryP = seg(sp, 0.0, 0.28);
+    const entryEase = entryP < 0.5 ? 4 * entryP * entryP * entryP : 1 - Math.pow(-2 * entryP + 2, 3) / 2;
+
+    // Smooth forward dive straight into the lush mossy plateau
+    const islandScale = 1.0 + 1.25 * entryEase;
+    const diveY = entryEase * (window.innerHeight * 0.08);
+    const diveX = entryEase * (window.innerWidth * -0.015);
+    const islandTf = `translate3d(${diveX - sx * 18}px, ${diveY - sy * 12}px, 0) scale(${islandScale})`;
+
+    if (camIsland) {
+      camIsland.style.transformOrigin = '48% 44%';
+      camIsland.style.transform = islandTf;
+    }
+    camF.style.transformOrigin = '48% 44%';
+    camF.style.transform = islandTf;
+
+    /* Hand-off: Floating island dissolves as camera enters the eye-level terrain (sp = 0.14 to 0.30) */
+    const islandDissolve = seg(sp, 0.14, 0.30);
+    const plateOp = 1 - islandDissolve;
+    if (camIsland) {
+      camIsland.style.opacity = plateOp;
+      camIsland.style.visibility = plateOp > 0 ? 'visible' : 'hidden';
+    }
     camF.style.opacity = plateOp;
     camF.style.visibility = plateOp > 0 ? 'visible' : 'hidden';
-    landPlate.style.opacity = 1;
-    landPlate.style.visibility = 'visible';
 
-    /* L0 & L1 (Hero Headline & HUD) */
-    const h = seg(sp, .01, .12);
-    heroCopy.style.transform = `translate3d(${-sx * 10}px, ${-h * 80 - sy * 6}px, 0) scale(${1 + h * .12})`;
-    heroCopy.style.filter = `blur(${h * 14}px)`;
+    /* Eye-Level Terrain (#landPlate & #cv) smoothly emerges beneath and settles */
+    const landOp = seg(sp, 0.10, 0.26);
+    if (landPlate) {
+      landPlate.style.opacity = landOp;
+      landPlate.style.visibility = landOp > 0 ? 'visible' : 'hidden';
+    }
+
+    /* Base Camera Transform for Terrain / Video Canvas */
+    const landZoom = 1.10 - 0.08 * seg(sp, 0.10, 0.28) + 0.12 * vp;
+    const camTf = `translate3d(${-sx * 14}px, ${-sy * 10 + (1 - vp) * window.innerHeight * .04}px, 0) scale(${landZoom})`;
+    camB.style.transform = camTf;
+
+    /* L0 & L1 (Hero Headline & HUD - zooms past camera and blurs) */
+    const h = seg(sp, .04, .20);
+    heroCopy.style.transform = `translate3d(${-sx * 10}px, ${-h * 90 - sy * 6}px, 0) scale(${1 + h * .22})`;
+    heroCopy.style.filter = `blur(${h * 16}px)`;
     heroCopy.style.opacity = 1 - h;
     l0.style.visibility = h < 1 ? 'visible' : 'hidden';
 
-    const hudOp = 1 - seg(sp, .01, .08);
+    const hudOp = 1 - seg(sp, .03, .16);
     hud.style.transform = `translate3d(${sx * 26}px, ${sy * 18 - h * 40}px, 0)`;
     hud.style.opacity = hudOp;
-    const capOp = 1 - seg(sp, .01, .05);
+    const capOp = 1 - seg(sp, .02, .14);
     caption.style.opacity = capOp;
     hint.style.opacity = capOp;
     l1.style.visibility = h < 1 ? 'visible' : 'hidden';
 
-    /* Floating Rocks: 3D Fly-By */
-    const fp = seg(sp, .02, .20);
+    /* Floating Rocks: 3D Fly-By (plunging past foreground rocks) */
+    const fp = seg(sp, 0.0, 0.24);
     const fe = fp * fp;
     rocks.forEach(rk => {
       if (fp >= 1) {
@@ -1431,19 +1636,20 @@ SOWUTUOM • ELEV 82M</pre>
       const rx = parseFloat(rk.dataset.x);
       const ry = parseFloat(rk.dataset.y);
       const rd = parseFloat(rk.dataset.d);
-      rk.style.transform = `translate3d(${rx * fp * 70 + sx * -24 * rd}vw, ${ry * fp * 60 + sy * -16 * rd}vh, 0) scale(${1 + fe * 1.6 * rd})`;
-      rk.style.filter = `blur(${fe * 5 * rd}px)`;
+      rk.style.transform = `translate3d(${rx * fp * 90 + sx * -24 * rd}vw, ${ry * fp * 75 + sy * -16 * rd}vh, 0) scale(${1 + fe * 2.2 * rd})`;
+      rk.style.filter = `blur(${fe * 7 * rd}px)`;
+      rk.style.opacity = 1 - seg(fp, 0.75, 1.0);
     });
 
-    /* Fog */
-    const fg = ease(seg(sp, .30, .44));
+    /* Fog Bank */
+    const fg = ease(seg(sp, .38, .47));
     fog.style.visibility = fg > 0 ? 'visible' : 'hidden';
     fog.style.opacity = fg;
     fog.style.transform = `translate3d(${(fg - 1) * 18 + sx * -10}vw, ${sy * -6}px, 0)`;
 
-    /* Vision L2: Appears cleanly over open landscape (sp = .15 to .38) */
-    const vIn = seg(sp, .15, .25);
-    const vOut = seg(sp, .33, .39);
+    /* Vision L2: Continuous crossfade (sp = .12 to .50) */
+    const vIn = seg(sp, .12, .26);
+    const vOut = seg(sp, .38, .50);
     const vVis = vIn > 0 && vOut < 1;
     l2.style.visibility = vVis ? 'visible' : 'hidden';
     if (vVis) {
@@ -1461,9 +1667,9 @@ SOWUTUOM • ELEV 82M</pre>
       vSub.style.transform = vMetaTf;
     }
 
-    /* Accounting & Hotspots L3: Seamless transition (sp = .38 to .58) */
-    const aIn = seg(sp, .38, .46);
-    const aOut = seg(sp, .54, .59);
+    /* Accounting & Hotspots L3: Continuous crossfade (sp = .38 to .80) */
+    const aIn = seg(sp, .38, .50);
+    const aOut = seg(sp, .68, .80);
     const aVis = aIn > 0 && aOut < 1;
     l3.style.visibility = aVis ? 'visible' : 'hidden';
     if (aVis) {
@@ -1474,35 +1680,35 @@ SOWUTUOM • ELEV 82M</pre>
         w.style.filter = `blur(${(1 - k) * 6 + aOut * 10}px)`;
       });
       spots.forEach((s, i) => {
-        const k = seg(sp, .40 + i * .02, .46 + i * .02);
+        const k = seg(sp, .40 + i * .02, .50 + i * .02);
         s.style.transform = `translate3d(${sx * -30}px, ${sy * -20}px, 0) scale(${k * (1 - aOut)})`;
+        s.style.opacity = k * (1 - aOut);
       });
     }
 
-    /* Station L4: Telemetry Suite (Complete 100% animation before solutions overlay) */
-    const sIn = seg(sp, .56, .64);
-    const cIn = ease(seg(sp, .58, .68));
-    const sOut = seg(sp, .78, .88);
+    /* Station L4: Telemetry Suite (sp = .68 to 1.00) */
+    const sIn = seg(sp, .68, .80);
+    const cIn = ease(seg(sp, .70, .82));
+    const sOut = seg(sp, .94, 1.00); // Exits only when #sol slides up over it
     const sVis = (sIn > 0 || cIn > 0) && sOut < 1;
     l4.style.visibility = sVis ? 'visible' : 'hidden';
     if (sVis) {
-      const fadeOut = 1 - sOut;
-      cred.style.opacity = sIn * fadeOut;
-      cred.style.transform = `translate3d(0, ${(1 - sIn) * 30 - sOut * 40}px, 0)`;
-      cred.style.filter = `blur(${(1 - sIn) * 8 + sOut * 8}px)`;
+      const fade = 1 - sOut;
+      cred.style.opacity = sIn * fade;
+      cred.style.transform = `translate3d(0, ${(1 - sIn) * 30}px, 0)`;
+      cred.style.filter = `blur(${(1 - sIn) * 8}px)`;
 
-      card.style.opacity = cIn * fadeOut;
-      card.style.transform = `perspective(900px) translate3d(${sx * -14}px, ${(1 - cIn) * 60 + sy * -10 - sOut * 40}px, 0) rotateY(${sx * 8}deg) rotateX(${-sy * 8}deg)`;
+      card.style.opacity = cIn * fade;
+      card.style.transform = `perspective(900px) translate3d(${sx * -14}px, ${(1 - cIn) * 60 + sy * -10}px, 0) rotateY(${sx * 8}deg) rotateX(${-sy * 8}deg)`;
 
-      // Complete count-up to 97% by sp = 0.71 (stays at 97% full score)
-      numEl.textContent = Math.round(97 * seg(sp, .60, .71));
-      // Complete sparkline drawing by sp = 0.72 (fully drawn across all folds)
-      spark.style.strokeDashoffset = sparkLen * (1 - seg(sp, .61, .72));
+      // Count-up smoothly completes to 97% by sp = 0.84 and remains steady
+      numEl.textContent = Math.round(97 * seg(sp, .72, .84));
+      // Sparkline draws completely by sp = 0.86 and remains fully drawn
+      spark.style.strokeDashoffset = sparkLen * (1 - seg(sp, .73, .86));
 
       feats.forEach((f, i) => {
-        // Complete feature slide-in by sp = 0.73
-        const k = ease(seg(sp, .61 + i * .025, .67 + i * .025));
-        f.style.opacity = k * fadeOut;
+        const k = ease(seg(sp, .74 + i * .02, .82 + i * .02));
+        f.style.opacity = k * fade;
         f.style.transform = `translateX(${(1 - k) * 40}px)`;
       });
     }
